@@ -1,0 +1,13 @@
+# Layout A: this repo holds the agent layer and the Brain.
+# Code repositories sit as sub-folders and keep their own git history.
+
+# Global gitignore may hide .claude/; keep project config if present.
+!.claude/
+.claude/settings.local.json
+.keys/
+.env
+.env.*
+.DS_Store
+
+# Agent hand-off files (reviews, reports); deleted after use
+.scratch/

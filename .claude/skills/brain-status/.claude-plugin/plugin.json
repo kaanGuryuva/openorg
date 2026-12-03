@@ -1,0 +1,1 @@
+{ "name": "brain-status", "version": "0.1.0", "description": "Brain health of every project under ~/projects/work: status line and /brain pane", "types": "./types/index.d.ts" }

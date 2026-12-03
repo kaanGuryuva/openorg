@@ -1,0 +1,9 @@
+# Scheduler output, not knowledge
+raw/*.log
+
+.DS_Store
+__pycache__/
+
+# Session scorecard: daily numbers health.sh reads
+raw/karne.jsonl
+raw/scorecard.jsonl

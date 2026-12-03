@@ -1,0 +1,436 @@
+{
+  "detail_request": {
+    "en": [
+      "full output",
+      "in detail",
+      "show me the numbers",
+      "verbose",
+      "give me everything",
+      "full report"
+    ],
+    "tr": [
+      "detaylı",
+      "detayli",
+      "detay ver",
+      "ayrıntılı",
+      "ayrintili",
+      "tam çıktı",
+      "tam cikti",
+      "hepsini yaz",
+      "uzun uzun",
+      "raporla"
+    ]
+  },
+  "secret_type_private_key_block": {
+    "en": "private key block",
+    "tr": "özel anahtar bloğu"
+  },
+  "secret_type_anthropic_key": {
+    "en": "Anthropic key",
+    "tr": "Anthropic anahtarı"
+  },
+  "secret_type_openai_key": {
+    "en": "OpenAI key",
+    "tr": "OpenAI anahtarı"
+  },
+  "secret_type_google_key": {
+    "en": "Google key",
+    "tr": "Google anahtarı"
+  },
+  "secret_type_github_token": {
+    "en": "GitHub token",
+    "tr": "GitHub token"
+  },
+  "secret_type_aws_access_key": {
+    "en": "AWS access key",
+    "tr": "AWS erişim anahtarı"
+  },
+  "secret_type_slack_token": {
+    "en": "Slack token",
+    "tr": "Slack token"
+  },
+  "secret_type_telegram_bot_token": {
+    "en": "Telegram bot token",
+    "tr": "Telegram bot token"
+  },
+  "secret_type_laravel_app_key": {
+    "en": "Laravel APP_KEY",
+    "tr": "Laravel APP_KEY"
+  },
+  "secret_type_env": {
+    "en": "{name} value",
+    "tr": "{name} değeri"
+  },
+  "secret_warning_heading": {
+    "en": "## {time} — ⚠️ sensitive data",
+    "tr": "## {time} — ⚠️ hassas veri"
+  },
+  "secret_warning_body": {
+    "en": "Data matching **{types}** appeared in this session and was masked in the log. Masking does not undo the leak — the moment the key was pasted it went to the API with the conversation and was written to {agent}'s transcript on disk. **Consider rotating it.**",
+    "tr": "Bu oturumda **{types}** biçiminde veri geçti; günlüğe maskelenerek yazıldı. Maskeleme sızıntıyı geri almaz — anahtar yapıştırıldığı anda konuşmayla birlikte API'ye gitti ve {agent} döküm dosyasına diske yazıldı. **Döndürmeyi değerlendir.**"
+  },
+  "health_title": {
+    "en": "Brain health check — {now}",
+    "tr": "Brain sağlık kontrolü — {now}"
+  },
+  "health_logging": {
+    "en": "Logging",
+    "tr": "Kayıt tutma"
+  },
+  "health_today_logged": {
+    "en": "today's log present — {entries} entries, {bytes} bytes",
+    "tr": "bugünün kaydı var — {entries} giriş, {bytes} byte"
+  },
+  "health_today_archived": {
+    "en": "today's log already compiled and archived",
+    "tr": "bugünün kaydı zaten derlenmiş ve arşivlenmiş"
+  },
+  "health_today_none": {
+    "en": "no log for today — no session may have been opened in this project today",
+    "tr": "bugün için kayıt yok — bugün bu projede oturum açılmamış olabilir"
+  },
+  "wiring_no_file": {
+    "en": "{path} missing",
+    "tr": "{path} yok"
+  },
+  "wiring_not_exec": {
+    "en": "{path} not executable",
+    "tr": "{path} çalıştırılabilir değil"
+  },
+  "wiring_no_call": {
+    "en": "{hook} does not call the logger",
+    "tr": "{hook} logger'ı çağırmıyor"
+  },
+  "wiring_bad_script": {
+    "en": "{hook} calls missing script {path}",
+    "tr": "{hook} var olmayan {path} betiğini çağırıyor"
+  },
+  "wiring_no_key": {
+    "en": "{hook} missing {key}",
+    "tr": "{hook} içinde {key} yok"
+  },
+  "health_logger_broken": {
+    "en": "{agent} logger wiring broken — {reason}",
+    "tr": "{agent} logger'ının kablolaması bozuk — {reason}"
+  },
+  "health_logger_error": {
+    "en": "{agent} logger last run failed — {detail}",
+    "tr": "{agent} logger'ının son çalışması hata verdi — {detail}"
+  },
+  "health_logger_ok": {
+    "en": "{agent} logger wrote {hours}h ago",
+    "tr": "{agent} logger'ı {hours} saat önce yazdı"
+  },
+  "health_logger_idle": {
+    "en": "{agent} logger has not written for {hours}h — wiring OK, this agent may not have been used",
+    "tr": "{agent} logger'ı {hours} saattir yazmadı — kablolama sağlam, bu ajan kullanılmamış olabilir"
+  },
+  "health_logger_never": {
+    "en": "{agent} logger has never written — wiring OK, not yet used",
+    "tr": "{agent} logger'ı hiç yazmamış — kablolama sağlam, henüz kullanılmamış"
+  },
+  "health_nightly": {
+    "en": "Nightly compile",
+    "tr": "Gece derlemesi"
+  },
+  "health_last_manual": {
+    "en": "last run succeeded (manual compile, {ago})",
+    "tr": "son çalışma başarılı (elle yapılan derleme, {ago})"
+  },
+  "health_reason_fd": {
+    "en": "open file limit (launchd gives 256) — maintain.sh sets ulimit, raise it if this recurred",
+    "tr": "açık dosya limiti (launchd 256 veriyor) — maintain.sh ulimit ayarlıyor, yine olduysa yükselt"
+  },
+  "health_reason_limit": {
+    "en": "Claude weekly limit reached — see reset time in log",
+    "tr": "Claude haftalık kullanım sınırına ulaştı — reset zamanını logda gör"
+  },
+  "health_reason_perm": {
+    "en": "no disk access permission (macOS blocks scheduled jobs under ~/Documents, Desktop, Downloads and cloud folders)",
+    "tr": "disk erişim izni yok (macOS, ~/Documents, Desktop, Downloads ve bulut klasörlerinde zamanlanmış işleri engelliyor)"
+  },
+  "health_reason_log": {
+    "en": "reason at end of log",
+    "tr": "sebebi logun sonunda"
+  },
+  "health_last_failed": {
+    "en": "last run failed ({when}) — {reason}",
+    "tr": "son çalışma başarısız ({when}) — {reason}"
+  },
+  "health_last_ok": {
+    "en": "last run succeeded ({when})",
+    "tr": "son çalışma başarılı ({when})"
+  },
+  "health_running": {
+    "en": "⏳ maintenance running (started {when})",
+    "tr": "⏳ bakım sürüyor ({when} başladı)"
+  },
+  "health_last_unclear": {
+    "en": "last run outcome unclear ({when}) — check end of log",
+    "tr": "son çalışmanın sonucu belirsiz ({when}) — logun sonuna bak"
+  },
+  "health_log_empty": {
+    "en": "log empty — job may never have run",
+    "tr": "log boş — iş hiç çalışmamış olabilir"
+  },
+  "health_no_log": {
+    "en": "scheduler has never run (no log file)",
+    "tr": "zamanlayıcı hiç çalışmamış (log dosyası yok)"
+  },
+  "health_not_run_yet": {
+    "en": "scheduler has not run yet (installed recently)",
+    "tr": "zamanlayıcı henüz çalışmamış (yeni kuruldu)"
+  },
+  "health_last_commit": {
+    "en": "    (last compile commit: {ago})",
+    "tr": "    (son derleme commit'i: {ago})"
+  },
+  "health_pending_stuck": {
+    "en": "{count} days waiting uncompiled — compile may be stuck",
+    "tr": "{count} gün derlenmemiş bekliyor — derleme takılmış olabilir"
+  },
+  "health_pending_ok": {
+    "en": "{count} uncompiled daily log(s)",
+    "tr": "{count} derlenmemiş günlük kayıt"
+  },
+  "health_deferred_sections": {
+    "en": "{count} deferred section(s) (raw/deferred/): produced too many changes alone, owner decides",
+    "tr": "{count} ertelenen bölüm (raw/deferred/): tek başına bile çok değişiklik çıkardı, sahibi karar verir"
+  },
+  "health_old_notes": {
+    "en": "note(s) not archived for 7+ nights: {names}",
+    "tr": "7+ gecedir arşivlenmeyen not(lar): {names}"
+  },
+  "health_partial_raw": {
+    "en": "partial raw log (resumes on next run; bytes): {detail}",
+    "tr": "yarım kalan kayıt (sonraki çalışmada devam eder; bayt): {detail}"
+  },
+  "health_deferred_notes": {
+    "en": "deferred note(s) (not offered again until changed): {names}",
+    "tr": "ertelenen not(lar) (değişene kadar sunulmaz): {names}"
+  },
+  "health_wiki_size": {
+    "en": "Wiki size (budget: maintain.py BUDGETS)",
+    "tr": "Wiki boyutu (bütçe: maintain.py BUDGETS)"
+  },
+  "health_wiki_over": {
+    "en": "{name} {pct}% ({bytes} / {budget}) — over budget, maintenance will archive instead of growing",
+    "tr": "{name} %{pct} ({bytes} / {budget}) — bütçe aşıldı, bakım büyütmez, arşivler"
+  },
+  "health_wiki_near": {
+    "en": "{name} {pct}% ({bytes} / {budget})",
+    "tr": "{name} %{pct} ({bytes} / {budget})"
+  },
+  "health_wiki_archive": {
+    "en": "    ({count} file(s) in archive)",
+    "tr": "    (arşivde {count} dosya)"
+  },
+  "health_scorecard": {
+    "en": "Scorecard (last 7 days)",
+    "tr": "Karne (son 7 gün)"
+  },
+  "health_scorecard_empty": {
+    "en": "  · no scorecard entries in last 7 days",
+    "tr": "  · son 7 günde karne kaydı yok"
+  },
+  "health_scorecard_secrets": {
+    "en": "  ! {items} — masked; consider rotating",
+    "tr": "  ! {items} — maskelendi; döndürmeyi değerlendir"
+  },
+  "health_scorecard_no_secrets": {
+    "en": "  ✓ no sensitive data masked",
+    "tr": "  ✓ maskelenen hassas veri yok"
+  },
+  "health_scorecard_replies": {
+    "en": "  · {measured} replies measured, {over} over threshold ({pct}%)",
+    "tr": "  · {measured} cevap ölçüldü, {over} tanesi eşik üstü (%{pct})"
+  },
+  "health_scorecard_git": {
+    "en": "  · git trace: {trace}",
+    "tr": "  · git izi: {trace}"
+  },
+  "health_git_none": {
+    "en": "none",
+    "tr": "yok"
+  },
+  "health_scorecard_missing": {
+    "en": "no scorecard file yet (raw/scorecard.jsonl)",
+    "tr": "karne dosyası henüz yok (raw/scorecard.jsonl)"
+  },
+  "health_history": {
+    "en": "History",
+    "tr": "Geçmiş"
+  },
+  "health_git_ok": {
+    "en": "version control on — last: {last}",
+    "tr": "sürüm kontrolü açık — son: {last}"
+  },
+  "health_git_dirty": {
+    "en": "    ({count} uncommitted file(s))",
+    "tr": "    ({count} dosya işlenmemiş)"
+  },
+  "health_no_git": {
+    "en": "no git — wiki changes cannot be undone",
+    "tr": "git yok — wiki değişiklikleri geri alınamaz"
+  },
+  "health_all_ok": {
+    "en": "All good.",
+    "tr": "Her şey yolunda."
+  },
+  "health_problems": {
+    "en": "{count} problem(s) (marked ✗ above).",
+    "tr": "{count} sorun var (yukarıda ✗ ile işaretli)."
+  },
+  "status_inbox": {
+    "en": "📥 {count} notification(s): ops/inbox/",
+    "tr": "📥 {count} bildirim: ops/inbox/"
+  },
+  "status_open_jobs": {
+    "en": "📦 {count} open job(s) (/handoff):",
+    "tr": "📦 {count} açık iş (/handoff):"
+  },
+  "status_deferral_row": {
+    "en": "  - {id}: {sections} deferred section(s), {notes} deferred note(s), {old} old note(s), {partial} partial log(s)",
+    "tr": "  - {id}: {sections} ertelenen bölüm, {notes} ertelenen not, {old} eski not, {partial} yarım kayıt"
+  },
+  "status_deferrals_header": {
+    "en": "🧩 Maintenance deferrals (info):",
+    "tr": "🧩 Bakım ertelemeleri (bilgi):"
+  },
+  "status_taste_questions": {
+    "en": "🎨 {count} taste question(s): org/taste/QUESTIONS.md",
+    "tr": "🎨 {count} taste sorusu: org/taste/QUESTIONS.md"
+  },
+  "watch_job_prefix": {
+    "en": "JOB: ",
+    "tr": "İŞ: "
+  },
+  "watch_arch_prefix": {
+    "en": "ARCHITECT: ",
+    "tr": "MİMAR: "
+  },
+  "pane_status_sh_failed": {
+    "en": "could not run",
+    "tr": "çalıştırılamadı"
+  },
+  "pane_home_unreadable": {
+    "en": "brain ⚠ could not read $HOME",
+    "tr": "brain ⚠ $HOME okunamadı"
+  },
+  "pane_status_failed": {
+    "en": "brain ⚠ {failed}: maintenance failed",
+    "tr": "brain ⚠ {failed}: bakım başarısız"
+  },
+  "pane_today": {
+    "en": "today {time}",
+    "tr": "bugün {time}"
+  },
+  "pane_yesterday": {
+    "en": "yesterday {time}",
+    "tr": "dün {time}"
+  },
+  "pane_days_ago": {
+    "en": "{days} days ago",
+    "tr": "{days} gün önce"
+  },
+  "pane_nightly_none": {
+    "en": "no maintenance yet",
+    "tr": "henüz bakım yok"
+  },
+  "pane_nightly_failed": {
+    "en": "maintenance failed",
+    "tr": "bakım başarısız"
+  },
+  "pane_nightly_stale": {
+    "en": "maintenance overdue",
+    "tr": "bakım gecikmiş"
+  },
+  "pane_nightly_ok": {
+    "en": "maintenance ok",
+    "tr": "bakım tamam"
+  },
+  "pane_job_running": {
+    "en": "running",
+    "tr": "çalışıyor"
+  },
+  "pane_job_waiting": {
+    "en": "scheduled",
+    "tr": "zamanını bekliyor"
+  },
+  "pane_job_stopped": {
+    "en": "stopped",
+    "tr": "durmuş"
+  },
+  "pane_job_problem": {
+    "en": "problem",
+    "tr": "sorun"
+  },
+  "pane_job_ondemand": {
+    "en": "on demand",
+    "tr": "isteğe bağlı"
+  },
+  "pane_nightly_job": {
+    "en": "Nightly maintenance",
+    "tr": "Gece bakımı"
+  },
+  "pane_nightly_steps": {
+    "en": "{count} step(s){time}",
+    "tr": "{count} adım{time}"
+  },
+  "pane_day_job": {
+    "en": "Daytime maintenance",
+    "tr": "Gündüz bakımı"
+  },
+  "pane_opened": {
+    "en": "Brain pane opened.",
+    "tr": "Brain paneli açıldı."
+  },
+  "pane_projects_healthy": {
+    "en": "/{count} projects healthy",
+    "tr": "/{count} proje sağlıklı"
+  },
+  "pane_days_pending": {
+    "en": " · {count} days waiting",
+    "tr": " · {count} gün bekliyor"
+  },
+  "pane_today_logged": {
+    "en": " · logged today",
+    "tr": " · bugün kayıt var"
+  },
+  "pane_today_not_logged": {
+    "en": " · not logged today",
+    "tr": " · bugün kayıt yok"
+  },
+  "pane_questions": {
+    "en": " · {count} question(s)",
+    "tr": " · {count} soru"
+  },
+  "pane_wiki_summary": {
+    "en": "  wiki {pages} pages · fullest {fullest} ",
+    "tr": "  wiki {pages} sayfa · en dolu {fullest} "
+  },
+  "pane_wiki_pct": {
+    "en": "{pct}%",
+    "tr": "%{pct}"
+  },
+  "pane_wiki_over": {
+    "en": " · {count} page(s) over budget",
+    "tr": " · {count} sayfa bütçe üstü"
+  },
+  "pane_inbox": {
+    "en": "{count} notification(s)",
+    "tr": "{count} bildirim"
+  },
+  "pane_bg_jobs": {
+    "en": "Background jobs",
+    "tr": "Arka plan görevleri"
+  },
+  "health_reason_auth": {
+    "en": "Claude refused the account (sign-in expired or a payment is late) — run `claude auth login` or check billing; unprocessed logs are kept",
+    "tr": "Claude hesabı reddetti (girişin süresi dolmuş ya da ödeme gecikmiş) — `claude auth login` çalıştır ya da ödemeye bak; işlenmemiş loglar duruyor"
+  },
+  "health_last_stale": {
+    "en": "no run for {hours} hours (last {when}) — the nightly job is not running: Mac off, job unloaded or blocked",
+    "tr": "{hours} saattir çalışmadı (son: {when}) — gece işi çalışmıyor: Mac kapalı, iş yüklü değil ya da engelleniyor"
+  }
+}

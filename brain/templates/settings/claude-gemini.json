@@ -1,0 +1,74 @@
+{
+  "_comment": "Which model does which job. Chosen at install, edit any time. Roles are fixed; models are yours. Shared rules, roles and commands name only the role keys below (org/rules/delegate-to-workers.md). provider: agy (Gemini CLI in a herdr pane; `name` is the herdr agent name) or claude (a Claude subagent per brief; `name` unused). Reviewers always run in a fresh session (gf-<short-name>), never in the named pane. This preset: Claude Code plus Gemini CLI (agy).",
+  "language": "en",
+  "identity": {
+    "owner": "Owner",
+    "label_prefix": "com.openorg.brain"
+  },
+  "roles": {
+    "assistant": {
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "for": "talks with you, splits the work, hands it to its owner, checks the result"
+    },
+    "architect": {
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "for": "owns one layer (security, devops, app, test...): plans it, briefs workers; optional; costs the most limit (rule 10)"
+    }
+  },
+  "workers": {
+    "worker": {
+      "name": "hydrogen",
+      "provider": "agy",
+      "model": "gemini-4-hydrogen-medium",
+      "for": "design, code, multi-file work, copy, small well-defined jobs"
+    },
+    "test": {
+      "name": "neon",
+      "provider": "agy",
+      "model": "gemini-4-neon-medium",
+      "for": "tests from the brief"
+    },
+    "planner": {
+      "name": "neon",
+      "provider": "agy",
+      "model": "gemini-4-neon-medium",
+      "for": "writing a plan"
+    },
+    "reviewer": {
+      "name": "neon",
+      "provider": "agy",
+      "model": "gemini-4-neon-medium",
+      "for": "reviews and /goldfish, in a fresh session per review"
+    },
+    "low-limit-reviewer": {
+      "name": "sonnet",
+      "provider": "agy",
+      "model": "claude-sonnet-5-5",
+      "for": "reviews when the Claude Code limit is low (rule 10); a different model from the Opus that wrote the work"
+    },
+    "complex": {
+      "name": "carbon",
+      "provider": "agy",
+      "model": "gemini-4-carbon-medium",
+      "for": "long, truly hard work (deep root-cause bugs) that hydrogen could not do; slow, so only when needed"
+    }
+  },
+  "maintenance": {
+    "provider": "claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "round_bytes": 40000
+  },
+  "logging": {
+    "summary_provider": "antigravity",
+    "summary_model": "gemini-4-hydrogen",
+    "summary_effort": "low"
+  },
+  "taste": {
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "projects": {}
+}

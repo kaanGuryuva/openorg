@@ -1,0 +1,12 @@
+__pycache__/
+.scratch/
+org/memory/
+org/taste/
+org/settings.json
+ops/jobs.md
+ops/STATUS.md
+work/
+.DS_Store
+.openorg-export
+# A global gitignore may exclude .claude/; the /brain pane lives there.
+!.claude/
