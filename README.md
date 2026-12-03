@@ -1,9 +1,7 @@
 # OpenOrg
 
-**Built for one person running several projects at once.**
-
-An organisation of AI agents that works on your projects with you, and a
-memory that keeps what they learn.
+An organisation of AI agents for one person running several projects at
+once, with a memory that keeps what they learn.
 
 ## How it is organised
 
