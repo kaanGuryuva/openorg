@@ -93,4 +93,19 @@ if [ "$#" -eq 0 ] && [ "$DAY" = 0 ]; then
     env PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 \
     python3 "$ENGINE/taste.py"
 fi
+
+# Push the night's commits of the repos listed in maintenance.push_repos
+# (org/settings.json), limited to the repos of the projects this run covered.
+REPOS=()
+for project in "${PROJECTS[@]}"; do
+  memory=$(python3 "$ENGINE_DIR/where.py" "$project" --field memory)
+  top=$([ -n "$memory" ] && git -C "$memory" rev-parse --show-toplevel 2>/dev/null)
+  [ -n "$top" ] && REPOS+=("$top")
+done
+if [ "$#" -eq 0 ] && [ "$DAY" = 0 ]; then
+  top=$(git -C "$ROOT/org/taste" rev-parse --show-toplevel 2>/dev/null)
+  [ -n "$top" ] && REPOS+=("$top")
+fi
+PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH" \
+  /bin/bash "$ENGINE_DIR/push-memory.sh" --only ${REPOS[@]+"${REPOS[@]}"}
 exit 0

@@ -351,7 +351,8 @@ with tempfile.TemporaryDirectory() as tmp:
 
     # 7. maintain.py --init on demo (mocked claude CLI): exclusions, masking, sub-repo git log, 40 KB cap
     prompt_out = tmp / "last_prompt.txt"
-    (demo / "README.md").write_text("# Demo App\nA sample project.\nAPI_KEY=sk-proj-abcdefghijklmnopqrstuvwxyz123456\n")
+    fake_key = "sk-" + "proj-abcdefghijklmnopqrstuvwxyz123456"  # built at run time: no key-shaped text in the file
+    (demo / "README.md").write_text(f"# Demo App\nA sample project.\nAPI_KEY={fake_key}\n")
     (demo / ".env").write_text("SECRET=should_not_appear_1\n")
     (demo / ".ENV").write_text("SECRET=should_not_appear_2\n")
     (demo / "secret.keys").write_text("should_not_appear_3\n")
@@ -385,7 +386,7 @@ resp = {
           ".env" not in prompt_text and ".ENV" not in prompt_text
           and "secret.keys" not in prompt_text and "node_modules" not in prompt_text, prompt_text[:500])
     check("snapshot masks secrets and logs masked count",
-          "sk-proj-abcdefghijklmnopqrstuvwxyz123456" not in prompt_text
+          fake_key not in prompt_text
           and "«redacted:" in prompt_text
           and "Masked " in (r_init.stdout + r_init.stderr), r_init.stdout + r_init.stderr)
     check("snapshot includes sub-repo git log",

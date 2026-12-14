@@ -23,8 +23,7 @@ project root (today `~/projects/work/<project>/`); for root,
 - Decisions belonging to the owner (publish, delete, push to code repos, money,
   anything external-facing) are not made between you; both of you bring them to
   the owner.
-- Code repos (the root `CLAUDE.md` lists them) belong to the owner: the other
-  side does not push to them.
+- Code repos belong to the owner: the other side does not push to them.
 
 ## 2. Find or open the other session
 

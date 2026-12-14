@@ -25,7 +25,7 @@ reviewer:
    reviewer reads the plan and the diff together ("code brief" below). After
    fixes are finished, the full test suite is run.
 
-Also: when the owner asks; data, schema, migration; security, keys, permissions;
+Also: when the owner asks; a tree going to a public repo also gets `/release-check`; data, schema, migration; security, keys, permissions;
 bulk deletion / moving; `/handoff` brief. Not needed for small, reversible
 work.
 

@@ -103,7 +103,9 @@ commands, LaunchAgents, and projects on macOS.
 ## Requirements
 
 macOS (launchd), [Claude Code](https://claude.com/claude-code),
-python3 3.10+, git.
+python3 3.10+, git, [gitleaks](https://github.com/gitleaks/gitleaks)
+(`brew install gitleaks`; the secret scans of `/release-check` and of
+nightly memory pushes need it).
 
 **Keep the organisation folder out of `~/Documents`, `~/Desktop`,
 `~/Downloads` and iCloud or cloud-drive folders.** macOS privacy protection
@@ -138,12 +140,20 @@ Every change is shown as a dry run first and backed up to
 - **Git commits in the memory's repo** record each nightly compile, including
   the daily session summaries in `org/memory/raw/`. These repos have no
   remote: back them up yourself, and if you ever push one, your session
-  summaries go with it.
+  summaries go with it. If you add a private remote (e.g. a git server
+  at home), list that repo under `maintenance` in `org/settings.json` as
+  `"push_repos": ["<repo path>"]` (absolute, `~/`, or relative to the
+  organisation folder): each night's commits are pushed there after a
+  secret scan, and nothing else is ever pushed. **Never list a code
+  repository** (in layout B the memory sits inside one): its unpushed
+  commits and your session summaries would go with it.
+  `brain/engine/push-memory.sh --dry-run` shows what would be pushed.
 - **Secret masking** strips keys and tokens before logs or reports are written.
 - **The `/brain` pane** (`.claude/skills/brain-status/`, a Claude Code mod: needs a
   Claude Code with mod support; loaded by Claude Code
-  in sessions opened in `~/projects`; type `/brain`) shows background job
-  status, open `/handoff` jobs, and pending questions.
+  in sessions opened in `~/projects`; type `/brain`) shows each
+  project's maintenance health and pending questions, the inbox count and
+  background job status. Open `/handoff` jobs are listed by `ops/status.sh`.
 
 ### What it costs in Claude usage
 
@@ -215,6 +225,7 @@ Working together:
 | `/handoff` | hand a job to its owner: another project, or an architect in this one |
 | `/talk` | talk a small job over with another project's assistant |
 | `/notify-root` | tell the root assistant something, as one inbox file |
+| `/release-check` | before a tree goes to a public repo: a leak scan (secrets, names, memory traces, infrastructure) and a fresh reviewer |
 
 Turkish is built in as a working language; English is the primary language
 of the code and docs.

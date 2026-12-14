@@ -5,7 +5,7 @@ argument-hint: [<project>] <job>
 
 The owner is handing a job off to whoever will do it. There are two types of recipients:
 
-- **Another project's assistant** ("send this to LP", or the like, in the organisation's language).
+- **Another project's assistant** ("send this to the website project", or the like, in the organisation's language).
 - **An architect in the same project** ("send this to the security architect", or the like, in the organisation's language): the
   owner of a layer, a new Claude session opened with
   `~/projects/org/roles/architect.md` and the project's

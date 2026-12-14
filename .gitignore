@@ -3,6 +3,7 @@ __pycache__/
 org/memory/
 org/taste/
 org/settings.json
+org/release-check*.json
 ops/jobs.md
 ops/STATUS.md
 work/

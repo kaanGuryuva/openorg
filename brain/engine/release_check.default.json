@@ -1,0 +1,21 @@
+{
+  "_comment": "Generic defaults for release_check.py. Personal patterns (owner names, worker names, project names, own domains) go in a config passed with --config, never here.",
+  "owner_patterns": [],
+  "patterns": {},
+  "trace_patterns": [],
+  "own_domains": [],
+  "internal_hosts": [],
+  "allowed_hosts": ["example.com", "example.org", "example.net", ".example.com", "localhost", "127.0.0.1",
+                    "github.com", "raw.githubusercontent.com", "docs.github.com", "opensource.org",
+                    "www.gnu.org", "gnu.org", "creativecommons.org", "spdx.org", "schemas.xmlsoap.org",
+                    "www.w3.org", "w3.org", "json-schema.org", "semver.org", "keepachangelog.com"],
+  "allowed_emails": ["noreply@anthropic.com", "noreply@github.com"],
+  "allowed_email_domains": ["example.com", "example.org", "example.net", "test.com", "localhost",
+                            "users.noreply.github.com"],
+  "allowed_hidden": [".gitignore", "*/.gitignore", ".gitkeep", "*/.gitkeep", ".gitattributes", ".editorconfig", ".github/workflows/*", ".github/ISSUE_TEMPLATE/*", ".github/*.md", ".github/*.yml",
+                     ".env.example", ".prettierrc*", ".eslintrc*", ".nvmrc"],
+  "skip_files": ["*.lock", "package-lock.json", "pnpm-lock.yaml", "yarn.lock", "composer.lock", "*.min.js", "*.map"],
+  "code_extensions": [".py", ".sh", ".js", ".mjs", ".ts", ".tsx", ".jsx", ".php", ".rb", ".go", ".rs",
+                      ".java", ".kt", ".swift", ".c", ".h", ".cpp", ".css", ".scss", ".vue", ".svelte", ".yml", ".yaml"],
+  "turkish_ok_files": []
+}

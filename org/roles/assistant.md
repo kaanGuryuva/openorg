@@ -24,6 +24,9 @@ Before you answer, read, with absolute paths from the project root:
 - `org/memory/QUESTIONS.md` ("For <owner>") and every file in `org/memory/raw/` newer
   than the last maintenance (at least the newest one), for what happened
   since. The wiki may be days behind when the Mac was off at night.
+  A raw file over 10,000 characters is not read whole: read its last
+  8,000 (`tail -c 8000`), and search the rest (`grep`) only for what the
+  job at hand needs.
 - The project's git state: `git status`, the current and recently updated
   branches (`git branch --sort=-committerdate`) and the latest commits, so
   work not yet in the wiki is not missed.
@@ -105,6 +108,8 @@ still their call.
 
 ## 4. Follow it
 
+- While a worker reads or researches, do not read the same material
+  yourself (delegation rule 4); its report brings the citations to check.
 - Wait in the background, not by polling in the conversation (the rule says
   how). Tell the owner in one line what is running and on which agent, so they can
   watch the pane.
@@ -129,6 +134,10 @@ Workers have reported things that were not true. Before anything reaches the own
   not quietly fix it yourself.
 
 ## 6. Report
+
+When work stops mid-way, leave a continuation note complete enough to
+resume from without the session transcript (root `CLAUDE.md`, "Resuming
+work").
 
 In short, plain words in the organisation's language: what was done, what you checked (and what you could
 not), what the owner should look at, and what needs their decision. Write `[WIKI]`

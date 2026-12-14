@@ -46,6 +46,27 @@ or "add my project", read `org/roles/setup.md` and follow it.
 | `/handoff` | hand a job to its owner (another project or an architect) |
 | `/goldfish` | independent review: the plan before code, the code before release |
 | `/note` | capture deferred work and ideas |
+| `/release-check` | before pushing a tree to a public repo: leak scan + fresh reviewer. Public repos are committed locally and pushed only when a release is ready: after a clean `/release-check` and the owner's clear yes |
+
+## Which source wins
+
+Shared rules (`org/rules/`, `org/roles/`), `org/settings.json` and the
+project's own rules win over Claude's local memory notes
+(`~/.claude/projects/*/memory/`) and over `.claude/agents/*` descriptions.
+When they disagree, follow the rule, say so in one line, and fix or remove
+the stale note. When a name (worker, role, rule file) is retired, add it to
+`retired` in `org/settings.json` as `{"pattern": "<regex>", "why": "<one line>"}`; `ops/status.sh` then lists notes that
+still use it. If it lists any, say how many in one line and offer to fix
+them in their project sessions.
+
+## Resuming work
+
+Never read past session transcripts (`~/.claude/projects/**/*.jsonl`) to
+pick up work: one costs tens of thousands of tokens. Resume from the
+continuation note, the wiki, `org/memory/raw/`, the job files and git; if
+they leave a gap, ask the owner. A continuation note says where the work
+stands: branch and last commit, decisions made, what is open, the next
+step, with absolute paths.
 
 ## Commits
 

@@ -80,7 +80,7 @@ inbox=$(find "$OPS/inbox" -maxdepth 1 -name '*.md' 2>/dev/null | wc -l | tr -d '
 [ "$inbox" -gt 0 ] && echo && msg status_inbox "count=$inbox"
 # Open jobs handed over with /handoff (org/memory/jobs/*.md whose "Status:" (older files: "Durum:") is not done)
 job_files=$(python3 "$WHERE" --list | while IFS= read -r p; do ls "$(python3 "$WHERE" "$p" --field memory)"/jobs/*.md 2>/dev/null; done)
-jobs=$([ -n "$job_files" ] && echo "$job_files" | tr '\n' '\0' | xargs -0 grep -L -E '^- \*\*(Durum|Status):\*\* (bitti|done)' 2>/dev/null)
+jobs=$([ -n "$job_files" ] && echo "$job_files" | tr '\n' '\0' | xargs -0 grep -L -E '^- \*\*(Durum|Status):\*\* (bitti|done|kapand|iptal|closed|cancelled)' 2>/dev/null)
 if [ -n "$jobs" ]; then
   echo
   count=$(echo "$jobs" | wc -l | tr -d ' ')
@@ -104,4 +104,11 @@ done)
 # Taste questions the compile could not settle (org/taste/QUESTIONS.md, "For <owner>")
 taste_q=$(awk -v h="## For $OWNER" '/^## /{f=($0==h)} f&&/^- /{n++} END{print n+0}' "$OPS/../org/taste/QUESTIONS.md" 2>/dev/null)
 [ "${taste_q:-0}" -gt 0 ] && echo && msg status_taste_questions "count=$taste_q"
+# Notes that still use retired names ("retired" in org/settings.json): info, not problems
+stale=$(python3 "$OPS/../brain/engine/stale_notes.py")
+if [ -n "$stale" ]; then
+  echo
+  msg status_stale_notes "count=$(echo "$stale" | wc -l | tr -d ' ')"
+  echo "$stale" | sed 's|^|  - |'
+fi
 exit 0

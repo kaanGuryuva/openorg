@@ -56,9 +56,11 @@ initialises each as its own private git repo.
 
 Then check right away that the background model calls will work, before
 anything depends on them (the first wiki in step 5, the logger, the nightly
-run): run `claude -p --model <logging.summary_model> --restricted "Reply OK"`
-with the model from `org/settings.json`, and the same with
-`<maintenance.model>`. If either fails (a model this account does not have,
+run): run `claude -p --model <maintenance.model> --restricted "Reply OK"`
+with the model from `org/settings.json`; for the logger, the same with
+`<logging.summary_model>` when `logging.summary_provider` is Claude, or
+`agy --model <logging.summary_model> --print="Reply OK"` when it is
+`antigravity`. If either fails (a model this account does not have,
 or a Claude Code without `--restricted`), fix the model names in
 `org/settings.json` with the user, or have them update Claude Code, before
 going on.

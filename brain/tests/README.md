@@ -1,6 +1,7 @@
 # Engine tests
 
-Run all engine tests with Python stdlib only:
+Run all engine tests (Python stdlib only; the `/release-check` and
+memory-push tests also need `gitleaks` on `PATH`):
 
 ```bash
 for t in brain/tests/*_tests.py; do python3 "$t" || break; done

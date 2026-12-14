@@ -297,6 +297,10 @@
     "en": "🧩 Maintenance deferrals (info):",
     "tr": "🧩 Bakım ertelemeleri (bilgi):"
   },
+  "status_stale_notes": {
+    "en": "🧹 {count} note(s) still use retired names (fix them in their project's session):",
+    "tr": "🧹 {count} not hâlâ emekli adlar kullanıyor (kendi proje oturumunda düzeltilmeli):"
+  },
   "status_taste_questions": {
     "en": "🎨 {count} taste question(s): org/taste/QUESTIONS.md",
     "tr": "🎨 {count} taste sorusu: org/taste/QUESTIONS.md"
