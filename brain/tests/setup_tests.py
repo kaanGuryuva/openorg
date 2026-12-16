@@ -23,7 +23,7 @@ bad = 0
 def make_clone(source, target):
     """Build a clean OpenOrg tree in target from source (works in both repo and exported copy)."""
     target.mkdir(parents=True, exist_ok=True)
-    for rel in ("brain/engine", "brain/commands", "brain/templates", "org/roles", "org/rules", "org/bin", ".claude/skills/brain-status"):
+    for rel in ("brain/engine", "brain/commands", "brain/templates", "org/roles", "org/rules", "org/bin", ".claude/skills/brain-status", ".claude/skills/openorg-setup", ".agents/skills/openorg-setup"):
         src = source / rel
         if src.is_dir():
             shutil.copytree(src, target / rel, ignore=shutil.ignore_patterns("__pycache__"))
@@ -508,6 +508,23 @@ with tempfile.TemporaryDirectory() as tdoc:
     make_clone(PROJECTS, okclone)
     code, out = run_setup(okclone, dhome, "check")
     check("check does not flag ~/projects", "macOS blocks scheduled jobs" not in out, out)
+
+# The openorg-setup skill: one text in both discovery paths, valid frontmatter,
+# and every setup.py subcommand it names exists (instructions cannot drift).
+sk_a = PROJECTS / ".agents/skills/openorg-setup/SKILL.md"
+sk_c = PROJECTS / ".claude/skills/openorg-setup/SKILL.md"
+check("openorg-setup skill exists in .agents and .claude as real files, not symlinks",
+      sk_a.is_file() and sk_c.is_file()
+      and not any(x.is_symlink() for s in (sk_a, sk_c) for x in (s, s.parent, s.parent.parent, s.parent.parent.parent)))
+if sk_a.is_file() and sk_c.is_file():
+    ta = sk_a.read_text()
+    check("openorg-setup skill copies are identical", ta == sk_c.read_text(), "copy .agents/skills/openorg-setup/SKILL.md to .claude/skills/openorg-setup/")
+    fm = ta.split("---", 2)[1] if ta.startswith("---") else ""
+    check("openorg-setup frontmatter has name and description",
+          re.search(r"^name: openorg-setup$", fm, re.M) and re.search(r"^description: \S", fm, re.M), fm)
+    subs = set(re.findall(r'add_parser\("([\w-]+)"', (PROJECTS / "brain/engine/setup.py").read_text()))
+    named = set(re.findall(r"setup\.py (\w[\w-]*)", ta))
+    check("openorg-setup names only existing setup.py subcommands", named and named <= subs, f"{sorted(named - subs)}")
 
 print(f"bad {bad}")
 sys.exit(1 if bad else 0)

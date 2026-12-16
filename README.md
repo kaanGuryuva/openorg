@@ -13,6 +13,7 @@ once, with a memory that keeps what they learn.
 │   ├── taste/               your design sense
 │   └── settings.json        which model fills each role
 ├── brain/                   the engine and the shared slash commands
+├── .agents/skills/           the openorg-setup skill (copied under .claude/skills/)
 ├── ops/                     background jobs, their status, the root inbox
 └── work/
     ├── project-a/           a product made of several repos
@@ -57,16 +58,33 @@ once, with a memory that keeps what they learn.
 
 ## Quick start
 
+Setup is an agent skill, `openorg-setup`, that ships in this repository
+(`.agents/skills/openorg-setup/SKILL.md`, with the same file under
+`.claude/skills/` for Claude Code). There is no installer to run: your
+agent reads the skill and does the setup with you.
+
+Either tell your agent:
+
+> Clone <this repository's URL> into ~/projects and set yourself up with its
+> openorg-setup skill.
+
+or do the first step yourself:
+
 1. Clone this repository to `~/projects`:
    ```bash
    git clone <this repository's URL> ~/projects
    ```
 2. Open Claude Code inside `~/projects` and say **"set me up"**.
 
-The root assistant checks what is installed, asks a few questions (your name,
-language, whether you use the Antigravity CLI (Gemini) / `herdr`, and which projects to bring in),
-shows a dry run of every change, and asks your confirmation before writing
-anything via `brain/engine/setup.py`.
+Setup needs Claude Code, whichever agent starts it: it wires Claude Code's
+hooks and commands, and the nightly jobs run on it. Run it from `~/projects`
+itself, not from a project folder.
+
+The skill checks what is installed (`python3 brain/engine/setup.py check`,
+which you can also run yourself at any time), asks a few questions (your
+name, language, whether you use the Antigravity CLI (Gemini) / `herdr`, and
+which projects to bring in), shows a dry run of every change, and asks your
+confirmation before `brain/engine/setup.py` writes anything.
 
 **Projects live under `work/`.** The engine finds a project only at
 `~/projects/work/<name>/`, so each project you bring in is moved there,
@@ -97,7 +115,7 @@ undo" below).
 ## Status
 
 Early. The engine runs every day on its author's machine; guided setup via the
-root assistant (`org/roles/setup.md` + `brain/engine/setup.py`) installs hooks,
+root assistant (the `openorg-setup` skill + `brain/engine/setup.py`) installs hooks,
 commands, LaunchAgents, and projects on macOS.
 
 ## Requirements

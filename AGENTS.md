@@ -35,7 +35,7 @@ language), (re)read `org/roles/assistant.md`, then the project's own
 
 At the start of a root session (when `PWD` is the organisation root), run
 `python3 brain/engine/setup.py check`; if it fails, or the user says "set me up"
-or "add my project", read `org/roles/setup.md` and follow it.
+or "add my project", use the `openorg-setup` skill (`.agents/skills/openorg-setup/SKILL.md`).
 
 ## Shared commands
 

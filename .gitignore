@@ -11,3 +11,5 @@ work/
 .openorg-export
 # A global gitignore may exclude .claude/; the /brain pane lives there.
 !.claude/
+# Agent skills (openorg-setup) for agents that read .agents/.
+!.agents/
